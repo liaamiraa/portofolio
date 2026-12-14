@@ -1,5 +1,5 @@
 import './App.css';
-import profilePhoto from './assets/profile.png';
+import profilePhoto from './assets/Profile.png';
 import heroPhoto from './assets/foto_lia.jpeg';
 import { useEffect, useState } from 'react';
 
