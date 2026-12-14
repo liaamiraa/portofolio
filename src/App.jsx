@@ -3,7 +3,7 @@ import profilePhoto from './assets/Profile.png';
 import heroPhoto from './assets/foto_lia.jpeg';
 import { useEffect, useState } from 'react';
 
-const img = (path) => encodeURI(path);
+const img = (path) => `${import.meta.env.BASE_URL}${encodeURI(path.replace(/^\/+/, ''))}`;
 
 const navItems = [
   { id: 'home', label: 'Home' },
@@ -434,8 +434,8 @@ function App() {
               kreativitas, dan pemahaman terhadap perkembangan teknologi.
             </p>
 
-            <a
-              href="/public/Yulia-Amira-CV.pdf"
+            <a      
+              href={`${import.meta.env.BASE_URL}Yulia-Amira-CV.pdf`}
               target="_blank"
               rel="noreferrer"
               className="cv-button"
