@@ -223,9 +223,16 @@ const projects = [
   }
 ];
 
-// TODO: ganti dengan sertifikat asli. Jika punya gambar sertifikat,
-// isi field image, contoh: '/images/Certificate/nama-file.png'
-const certificates = [];
+const certificates = [
+  {
+    id: 1,
+    title: 'Data Analytics Essential',
+    issuer: 'Cisco Networking Academy',
+    year: '2026',
+    preview: '/certificates/DataAnalyticsEssentialsUpdate20261215-20-is15ld.png',
+    file: '/certificates/DataAnalyticsEssentialsUpdate20261215-20-is15ld.pdf'
+  }
+];
 
 /* ICONS */
 const MailIcon = () => (
@@ -684,29 +691,21 @@ function App() {
           <h2>
             My <span>Certificates.</span>
           </h2>
-          <p className="projects-intro">
-            Sertifikat dan pencapaian yang mendukung proses belajar saya.
-          </p>
         </div>
 
         <div className="certificates-grid reveal">
           {certificates.map((cert) => (
-            <div className="certificate-card" key={cert.id}>
-              <div className="certificate-media">
-                {cert.image ? (
-                  <img src={img(cert.image)} alt={cert.title} />
-                ) : (
-                  <span className="certificate-icon" aria-hidden="true">
-                    ✦
-                  </span>
-                )}
+            <a className="certificate-card" key={cert.id}
+              href={img(cert.file)} target="_blank" rel="noopener noreferrer">
+              <div className="certificate-preview" aria-hidden="true">
+                <img src={img(cert.preview)} alt="" loading="lazy" />
               </div>
               <div className="certificate-info">
                 <h3>{cert.title}</h3>
-                <p>{cert.issuer}</p>
-                <span>{cert.year}</span>
+                <p className="certificate-issuer">{cert.issuer}</p>
+                <p className="certificate-date">Diterbitkan: {cert.year}</p>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </section>

@@ -291,7 +291,7 @@ h3 {
 
 .hero .primary-button {
   background: linear-gradient(135deg, var(--m400), var(--m600));
-  box-shadow: 0 12px 30px rgba(196, 96, 126, 0.45);
+  box-shadow: 0 5px 14px rgba(196, 96, 126, 0.20);
 }
 
 .hero .secondary-button {
@@ -1385,16 +1385,16 @@ h3 {
 }
 
 .hero .primary-button {
-  animation: pulseGlow 2.8s ease-in-out infinite;
+  animation: pulseGlow 4.5s ease-in-out infinite;
 }
 
 @keyframes pulseGlow {
   0%,
   100% {
-    box-shadow: 0 12px 30px rgba(196, 96, 126, 0.45);
+    box-shadow: 0 5px 14px rgba(196, 96, 126, 0.20);
   }
   50% {
-    box-shadow: 0 14px 46px rgba(224, 143, 168, 0.85);
+    box-shadow: 0 6px 18px rgba(224, 143, 168, 0.30);
   }
 }
 
@@ -1592,4 +1592,75 @@ h3 {
     transform: none;
     transition: none;
   }
+}
+
+/* ============ CERTIFICATE CARD & SOFT HERO GLOW ============ */
+.hero .primary-button::before {
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+.hero .primary-button:hover {
+  animation: none;
+  box-shadow: 0 6px 18px rgba(224, 143, 168, 0.30);
+}
+.certificates-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1150px;
+  margin: 40px auto 0;
+}
+.certificate-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(112, 31, 57, 0.06);
+}
+.certificate-card:focus-visible {
+  outline: 3px solid var(--m500);
+  outline-offset: 4px;
+}
+.certificate-info { padding: 28px; }
+.certificate-info h3 { font-size: 22px; }
+.certificate-info .certificate-issuer { color: var(--m600); font-weight: 800; }
+.certificate-info .certificate-date { font-size: 13px; }
+.certificate-info .certificate-description { line-height: 1.8; margin: 18px 0; }
+ .certificate-preview {
+  width: 100%;
+  aspect-ratio: 1.4;
+  overflow: hidden;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.certificate-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+.certificate-preview-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.certificate-preview-fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  color: var(--m700);
+}
+@media (max-width: 900px) {
+  .certificates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .certificates-grid { grid-template-columns: 1fr; }
 }
