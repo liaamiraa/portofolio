@@ -442,7 +442,7 @@ function App() {
             </p>
 
             <a      
-              href={`${import.meta.env.BASE_URL}Yulia-Amira-CV.pdf`}
+              href={`${import.meta.env.BASE_URL}Yulia-Amira-CV.pdf?v=2`}
               target="_blank"
               rel="noreferrer"
               className="cv-button"
